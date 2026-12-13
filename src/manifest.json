@@ -1,10 +1,10 @@
 {
   "manifest_version": 3,
   "default_locale": "en",
-  "name": "NoScript",
+  "name": "NoScript Sync",
   "browser_specific_settings": {
     "gecko": {
-      "id":  "{73a6fe31-595d-460b-a920-fcc0f8843232}",
+      "id":  "noscript-sync@rbware",
       "strict_min_version": "115.0"
     },
     "gecko_android": {}

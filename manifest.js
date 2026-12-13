@@ -58,7 +58,7 @@ if (isFirefox) {
   const url = isTor
     ? `https://dist.torproject.org/torbrowser/noscript/update-${pre ? "pre" : "stable"}.json`
     : pre ? FIREFOX_UPDATE_URL : "";
-  if (url && !isDebug) {
+  if (url && !isDebug && isTor) { // NoScript Sync fork: no update_url pointing at upstream's server
     json.browser_specific_settings.gecko.update_url = url;
   }
   json.icons = {};
