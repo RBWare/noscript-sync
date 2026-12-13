@@ -22,6 +22,7 @@
   },
 
   "permissions": [
+    "alarms",
       "contextMenus",
       "debugger",
       "storage",
@@ -90,6 +91,10 @@
       "bg/Settings.js",
       "bg/popupHandler.js",
       "bg/main.js",
+    "sync/SiteSync.js",
+    "sync/SyncCrypto.js",
+    "sync/GitHubStore.js",
+    "sync/SyncService.js",
       "common/themes.js"
     ],
     "persistent": true

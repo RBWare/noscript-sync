@@ -111,6 +111,11 @@ document.querySelector("#version").textContent = _("Version",
       e.target.focus();
     });
 
+    // NoScript Sync settings page
+    document.querySelector("#btn-sync").addEventListener("click", () => {
+      browser.tabs.create({url: browser.runtime.getURL("/sync/options.html")});
+    });
+
     document.querySelector("#btn-export").addEventListener("click", async e => {
       let button = e.target;
       button.disabled = true;

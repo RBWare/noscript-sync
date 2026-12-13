@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<!-- NoScript Sync settings. SPDX-License-Identifier: GPL-3.0-or-later -->
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NoScript Sync</title>
+<style>
+  body { font: 15px/1.4 system-ui, sans-serif; max-width: 40em; margin: 1.5em auto; padding: 0 1em; }
+  label { display: block; margin-top: .9em; font-weight: 600; }
+  input[type=text], input[type=password] { width: 100%; box-sizing: border-box; padding: .4em; font: inherit; }
+  .hint { font-size: .85em; color: #666; margin: .2em 0 0; }
+  .row { display: flex; gap: .6em; margin-top: 1.2em; flex-wrap: wrap; }
+  button { font: inherit; padding: .4em 1em; }
+  #status { margin-top: 1.2em; padding: .6em; background: #f2f2f2; white-space: pre-wrap; font-size: .9em; }
+  #status.error { background: #fde8e8; }
+  @media (prefers-color-scheme: dark) {
+    body { background: #1c1b22; color: #eee; } .hint { color: #aaa; }
+    #status { background: #2b2a33; } #status.error { background: #4a1f24; }
+  }
+</style>
+</head>
+<body>
+<h1>NoScript Sync</h1>
+<p>Syncs your per-site permissions (Trusted / Untrusted / Custom site lists) with a file in a private GitHub repository, so every device using this add-on shares them. Presets and other options stay per device. The file is end-to-end encrypted (AES-256-GCM) with your sync passphrase: GitHub only ever sees ciphertext.</p>
+
+<label><input type="checkbox" id="enabled"> Enable sync</label>
+
+<label for="repo">Repository</label>
+<input type="text" id="repo" placeholder="owner/name" spellcheck="false" autocomplete="off">
+<p class="hint">A private repository, e.g. RBWare/noscript-sync-data.</p>
+
+<label for="branch">Branch</label>
+<input type="text" id="branch" placeholder="main" spellcheck="false">
+
+<label for="path">File</label>
+<input type="text" id="path" placeholder="sites.json" spellcheck="false">
+
+<label for="token">Access token</label>
+<input type="password" id="token" autocomplete="off" spellcheck="false">
+<p class="hint" id="token-hint">Fine-grained personal access token with access to this repository only, permission "Contents: Read and write". Stored only on this device.</p>
+
+<label for="passphrase">Sync passphrase</label>
+<input type="password" id="passphrase" autocomplete="new-password" spellcheck="false">
+<p class="hint" id="passphrase-hint">Use the same passphrase on every device. It is never stored or uploaded; only a key derived from it is kept on this device. If you lose it, delete the file from the repository and start over.</p>
+
+<label for="device">Device name</label>
+<input type="text" id="device" placeholder="laptop, phone, tablet…" spellcheck="false">
+
+<div class="row">
+  <button id="save">Save</button>
+  <button id="sync">Sync now</button>
+</div>
+<div id="status">Loading…</div>
+
+<script src="/nscl/lib/browser-polyfill.js"></script>
+<script src="/nscl/common/Messages.js"></script>
+<script src="options.js"></script>
+</body>
+</html>

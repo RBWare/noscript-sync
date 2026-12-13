@@ -513,6 +513,10 @@
           session.save(),
           browser.webRequest.handlerBehaviorChanged()
         ]);
+        // NoScript Sync hook
+        if (typeof NoScriptSync !== "undefined") {
+          NoScriptSync.onPolicySaved().catch(e => console.error("NoScript Sync", e));
+        }
       }
       return this.policy;
     },
